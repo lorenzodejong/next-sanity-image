@@ -46,7 +46,7 @@ jobs:
                 # Includes previous LTS release, the latest and the upcoming version in development
                 node: [lts/-1, lts/*, current]
                 os: [ubuntu-latest]
-                next-version: [13, 14, 15]
+                next-version: [13, 14, 15, 16]
                 sanity-client-version: ["5", "6", "7"]
                 # Also test the LTS on mac and windows
                 include:
@@ -71,6 +71,8 @@ jobs:
             - run: pnpm add next@${{ matrix.next-version }} @sanity/client@${{ matrix.sanity-client-version }}
             - if: matrix.next-version < 15 
               run: pnpm add react@18 react-dom@18              
+            - if: matrix.next-version >= 16
+              run: pnpm add react@19 react-dom@19
             - run: corepack enable && pnpm --version
             - run: pnpm install --loglevel=error
             - run: pnpm test
